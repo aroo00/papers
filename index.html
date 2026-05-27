@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PaperHub - Past Papers & Marking Schemes</title>
+    <!-- Google Fonts & simple CSS reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: 'Inter', sans-serif;
+            color: #1e2a3e;
+            padding: 24px 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f4870, #1b6b8f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            color: #2c5a7a;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .badge {
+            background: #eef2f5;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e5b7c;
+            margin-top: 10px;
+        }
+
+        /* upload card */
+        .upload-card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+            padding: 24px 28px;
+            margin-bottom: 40px;
+            transition: all 0.2s ease;
+            border: 1px solid #e2edf2;
+        }
+
+        .upload-card h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-card h2 i {
+            color: #2c8cbb;
+        }
+
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: flex-end;
+            margin-top: 20px;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .input-field label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: #2c5a7a;
+        }
+
+        .input-field input, .input-field select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 18px;
+            border: 1px solid #cbdde6;
+            background: #fefefe;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .input-field input:focus, .input-field select:focus {
+            outline: none;
+            border-color: #2c8cbb;
+            box-shadow: 0 0 0 3px rgba(44, 140, 187, 0.2);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            padding: 9px 0;
+        }
+
+        .upload-btn {
+            background: #1f6e8c;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            margin-top: 22px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .upload-btn:hover {
+            background: #0e5a76;
+            transform: scale(0.98);
+            cursor: pointer;
+        }
+
+        /* filters & search */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 15px;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 60px;
+            padding: 5px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #d9e2e8;
+        }
+
+        .search-box i {
+            color: #7d9eb5;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 12px 5px;
+            width: 220px;
+            font-size: 0.9rem;
+            background: transparent;
+            outline: none;
+        }
+
+        .filter-type {
+            display: flex;
+            gap: 12px;
+            background: white;
+            padding: 5px 12px;
+            border-radius: 60px;
+            border: 1px solid #d9e2e8;
+        }
+
+        .filter-type button {
+            background: transparent;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            color: #2c5a7a;
+        }
+
+        .filter-type button.active {
+            background: #1f6e8c;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .stats {
+            font-size: 0.85rem;
+            color: #3c6e8f;
+            background: #e9f0f5;
+            padding: 5px 14px;
+            border-radius: 30px;
+        }
+
+        /* papers grid */
+        .papers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 22px;
+        }
+
+        .paper-card {
+            background: white;
+            border-radius: 24px;
+            padding: 18px 20px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e0edf2;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .paper-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 24px -8px rgba(0, 0, 0, 0.1);
+            border-color: #cde3ec;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .file-icon {
+            font-size: 2.2rem;
+        }
+
+        .file-icon.paper {
+            color: #d97706;
+        }
+
+        .file-icon.scheme {
+            color: #0f7b6e;
+        }
+
+        .title-section {
+            flex: 1;
+        }
+
+        .paper-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            word-break: break-word;
+            color: #1e2f3a;
+        }
+
+        .meta-info {
+            font-size: 0.7rem;
+            color: #6f9fbb;
+            margin-top: 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .type-badge {
+            display: inline-block;
+            background: #ecfdf5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .type-badge.paper-badge {
+            background: #ffedd5;
+            color: #b45309;
+        }
+
+        .type-badge.scheme-badge {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .subject-tag {
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .card-actions {
+            margin-top: 18px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .download-btn {
+            background: #f0f6fa;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: #1f6e8c;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .download-btn:hover {
+            background: #e0edf5;
+            color: #0a4c66;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #b0c7d6;
+            margin-left: 10px;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover {
+            color: #e05a5a;
+        }
+
+        .empty-state {
+            text-align: center;
+            background: white;
+            padding: 50px 20px;
+            border-radius: 40px;
+            color: #6c8eaa;
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6f9bb3;
+            border-top: 1px solid #cde0e9;
+            padding-top: 28px;
+        }
+
+        @media (max-width: 680px) {
+            .form-group {
+                flex-direction: column;
+            }
+            .upload-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-graduation-cap"></i> PaperHub</h1>
+        <p>Community library for past papers & marking schemes · Everyone can upload & download</p>
+        <div class="badge"><i class="fas fa-cloud-upload-alt"></i> Open upload system — share your resources</div>
+    </div>
+
+    <!-- Upload section -->
+    <div class="upload-card">
+        <h2><i class="fas fa-plus-circle"></i> Upload a Paper or Marking Scheme</h2>
+        <div class="form-group">
+            <div class="input-field">
+                <label><i class="fas fa-tag"></i> Title / Exam name</label>
+                <input type="text" id="paperTitle" placeholder="e.g., Mathematics 2022 June Paper 1" autocomplete="off">
+            </div>
+            <div class="input-field">
+                <label><i class="fas fa-book-open"></i> Subject / Course</label>
+                <input type="text" id="paperSubject" placeholder="e.g., Physics, History, Biology">
+            </div>
+            <div class="input-field">
+                <label><i class="fas fa-file-alt"></i> Document type</label>
+                <select id="paperType">
+                    <option value="pastpaper">📄 Past Paper</option>
+                    <option value="markingscheme">📝 Marking Scheme</option>
+                </select>
+            </div>
+            <div class="input-field file-input-wrapper">
+                <label><i class="fas fa-paperclip"></i> File (PDF, DOCX, Image, etc.)</label>
+                <input type="file" id="fileUpload" accept=".pdf,.docx,.doc,.jpg,.jpeg,.png,.txt">
+            </div>
+            <button class="upload-btn" id="uploadBtn"><i class="fas fa-upload"></i> Publish to library</button>
+        </div>
+        <div id="uploadMessage" style="margin-top: 15px; font-size: 0.85rem;"></div>
+    </div>
+
+    <!-- Filter & search row -->
+    <div class="filter-bar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search title, subject...">
+        </div>
+        <div class="filter-type" id="typeFilterGroup">
+            <button data-filter="all" class="active">All</button>
+            <button data-filter="pastpaper">📄 Past Papers</button>
+            <button data-filter="markingscheme">📝 Marking Schemes</button>
+        </div>
+        <div class="stats" id="statsDisplay">0 resources</div>
+    </div>
+
+    <!-- Papers grid -->
+    <div id="papersGrid" class="papers-grid">
+        <!-- dynamic cards appear here -->
+        <div class="empty-state">
+            <i class="fas fa-folder-open" style="font-size: 3rem; opacity: 0.6;"></i>
+            <p style="margin-top: 12px;">No papers uploaded yet. Be the first to share!</p>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-globe"></i> Everyone can upload — all shared documents are visible to all. For educational use only.
+    </footer>
+</div>
+
+<script>
+    // ---------- STORAGE KEYS ----------
+    const STORAGE_KEY = 'paperhub_repository';
+
+    // ---------- GLOBAL DATA ----------
+    let allPapers = [];      // array of paper objects
+
+    // Helper: load from localStorage
+    function loadPapersFromStorage() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            try {
+                allPapers = JSON.parse(stored);
+                // ensure each object has a unique id and timestamp (backward compat)
+                if (!Array.isArray(allPapers)) allPapers = [];
+            } catch(e) { allPapers = []; }
+        } else {
+            // sample demo data to showcase functionality (2-3 example papers)
+            allPapers = [
+                {
+                    id: "demo1",
+                    title: "Cambridge IGCSE Mathematics (0580) Paper 22 May/June 2021",
+                    subject: "Mathematics",
+                    type: "pastpaper",
+                    fileName: "math_paper_2021.pdf",
+                    fileDataURL: null,   // no actual binary, we'll show placeholder but for demo we use mock URL
+                    uploadDate: new Date().toISOString(),
+                    isDemo: true,
+                    // for demo we'll generate a small fake download (text) to show it's interactive
+                    mockContent: "This is a demo past paper file. In real usage, uploaded files are stored as DataURLs."
+                },
+                {
+                    id: "demo2",
+                    title: "A-Level Chemistry Paper 3 Marking Scheme (Oct/Nov 2022)",
+                    subject: "Chemistry",
+                    type: "markingscheme",
+                    fileName: "chemistry_ms_2022.pdf",
+                    fileDataURL: null,
+                    uploadDate: new Date().toISOString(),
+                    isDemo: true,
+                    mockContent: "Marking scheme demo: answers and grading criteria."
+                },
+                {
+                    id: "demo3",
+                    title: "History 0470 - Paper 1 (The 20th century) 2023",
+                    subject: "History",
+                    type: "pastpaper",
+                    fileName: "history_paper1_2023.pdf",
+                    fileDataURL: null,
+                    uploadDate: new Date().toISOString(),
+                    isDemo: true,
+                    mockContent: "History exam document with source based questions."
+                }
+            ];
+            savePapersToStorage();
+        }
+        // clean any potential weird data but keep
+        renderPapersAndStats();
+    }
+
+    // save to localStorage
+    function savePapersToStorage() {
+        // we must store without binary file DataURL if too huge but it's fine, modern limit ~5-10MB is okay
+        // but we want to avoid storing huge blobs causing quota errors. we already store DataURL.
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(allPapers));
+    }
+
+    // Helper: generate unique ID
+    function generateId() {
+        return Date.now() + '-' + Math.random().toString(36).substring(2, 8);
+    }
+
+    // convert file to base64 dataURL
+    function fileToDataURL(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = (err) => reject(err);
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // upload new paper with file
+    async function uploadPaper(title, subject, type, file) {
+        if (!title.trim()) throw new Error("Title is required");
+        if (!subject.trim()) throw new Error("Subject is required");
+        if (!file) throw new Error("Please select a file to upload");
+
+        let dataURL = null;
+        try {
+            dataURL = await fileToDataURL(file);
+        } catch(e) {
+            throw new Error("Failed to read file");
+        }
+
+        const newPaper = {
+            id: generateId(),
+            title: title.trim(),
+            subject: subject.trim(),
+            type: type,    // 'pastpaper' or 'markingscheme'
+            fileName: file.name,
+            fileDataURL: dataURL,
+            uploadDate: new Date().toISOString(),
+            isDemo: false
+        };
+        allPapers.unshift(newPaper); // newest first
+        savePapersToStorage();
+        return newPaper;
+    }
+
+    // delete paper
+    function deletePaper(paperId) {
+        allPapers = allPapers.filter(p => p.id !== paperId);
+        savePapersToStorage();
+        renderPapersAndStats();
+        showTemporaryMessage("Document removed", "#d9534f");
+    }
+
+    // download paper: either from dataURL or demo fallback
+    function downloadPaper(paper) {
+        if (paper.fileDataURL) {
+            // create temporary link
+            const a = document.createElement('a');
+            a.href = paper.fileDataURL;
+            a.download = paper.fileName || `document_${paper.id}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        } else if (paper.isDemo) {
+            // For demo items: generate a textual .txt file with info
+            const content = paper.mockContent || `Demo content for: ${paper.title}\nSubject: ${paper.subject}\nType: ${paper.type}\n\nThis is a simulated file because original file wasn't uploaded in demo mode. To test full upload, use the upload form with a real PDF/image.`;
+            const blob = new Blob([content], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${paper.title.replace(/[^a-z0-9]/gi, '_')}_demo.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        } else {
+            alert("File data missing. This entry might be corrupted. Re-upload the file.");
+        }
+    }
+
+    // Show temporary status message
+    function showTemporaryMessage(msg, color = "#2c8cbb") {
+        const msgDiv = document.getElementById('uploadMessage');
+        msgDiv.innerHTML = `<span style="background: ${color}20; color: ${color}; padding: 8px 16px; border-radius: 60px;"><i class="fas fa-info-circle"></i> ${msg}</span>`;
+        setTimeout(() => {
+            if (msgDiv.innerHTML.includes(msg)) msgDiv.innerHTML = '';
+        }, 3000);
+    }
+
+    // render based on filters & search
+    let currentTypeFilter = "all";
+    let currentSearchQuery = "";
+
+    function getFilteredPapers() {
+        let filtered = [...allPapers];
+        // type filter
+        if (currentTypeFilter !== "all") {
+            filtered = filtered.filter(p => p.type === currentTypeFilter);
+        }
+        // search (title or subject)
+        if (currentSearchQuery.trim() !== "") {
+            const query = currentSearchQuery.trim().toLowerCase();
+            filtered = filtered.filter(p => p.title.toLowerCase().includes(query) || p.subject.toLowerCase().includes(query));
+        }
+        return filtered;
+    }
+
+    function renderPapersAndStats() {
+        const gridContainer = document.getElementById('papersGrid');
+        const statsSpan = document.getElementById('statsDisplay');
+        const filtered = getFilteredPapers();
+        statsSpan.innerText = `${filtered.length} resource${filtered.length !== 1 ? 's' : ''}`;
+
+        if (filtered.length === 0) {
+            gridContainer.innerHTML = `<div class="empty-state"><i class="fas fa-archive" style="font-size: 3rem;"></i><p>No matching documents. Upload new papers or adjust filters.</p></div>`;
+            return;
+        }
+
+        gridContainer.innerHTML = filtered.map(paper => {
+            const typeLabel = paper.type === 'pastpaper' ? 'Past Paper' : 'Marking Scheme';
+            const typeIconClass = paper.type === 'pastpaper' ? 'paper' : 'scheme';
+            const badgeClass = paper.type === 'pastpaper' ? 'paper-badge' : 'scheme-badge';
+            const iconFile = paper.type === 'pastpaper' ? 'fa-file-pdf' : 'fa-file-alt';
+            // format date
+            let dateStr = "recent";
+            if (paper.uploadDate) {
+                const d = new Date(paper.uploadDate);
+                dateStr = d.toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' });
+            }
+            return `
+                <div class="paper-card" data-id="${paper.id}">
+                    <div class="card-header">
+                        <div class="file-icon ${typeIconClass}">
+                            <i class="fas ${iconFile}"></i>
+                        </div>
+                        <div class="title-section">
+                            <div class="paper-title">${escapeHtml(paper.title)}</div>
+                            <div class="meta-info">
+                                <span class="type-badge ${badgeClass}">${typeLabel}</span>
+                                <span class="subject-tag"><i class="fas fa-tag"></i> ${escapeHtml(paper.subject)}</span>
+                                <span><i class="far fa-calendar-alt"></i> ${dateStr}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="download-btn" data-id="${paper.id}" data-action="download"><i class="fas fa-download"></i> Download</button>
+                        <button class="delete-btn" data-id="${paper.id}" data-action="delete" title="Remove from library"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // attach event listeners to dynamic buttons
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = btn.getAttribute('data-id');
+                const paper = allPapers.find(p => p.id === id);
+                if (paper) downloadPaper(paper);
+                else showTemporaryMessage("Document not found", "#d9534f");
+            });
+        });
+
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = btn.getAttribute('data-id');
+                const confirmDel = confirm("Delete this document from library? This action is permanent.");
+                if (confirmDel) deletePaper(id);
+            });
+        });
+    }
+
+    // simple escape to prevent XSS
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // setup filter buttons and search
+    function bindFilterEvents() {
+        const filterBtns = document.querySelectorAll('#typeFilterGroup button');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filterVal = btn.getAttribute('data-filter');
+                currentTypeFilter = filterVal;
+                renderPapersAndStats();
+            });
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value;
+            renderPapersAndStats();
+        });
+    }
+
+    // upload handler
+    async function handleUpload() {
+        const titleInput = document.getElementById('paperTitle');
+        const subjectInput = document.getElementById('paperSubject');
+        const typeSelect = document.getElementById('paperType');
+        const fileInput = document.getElementById('fileUpload');
+
+        const title = titleInput.value.trim();
+        const subject = subjectInput.value.trim();
+        const type = typeSelect.value;
+        const file = fileInput.files[0];
+
+        if (!title) {
+            showTemporaryMessage("Please enter a title", "#d9534f");
+            return;
+        }
+        if (!subject) {
+            showTemporaryMessage("Please enter subject/course name", "#d9534f");
+            return;
+        }
+        if (!file) {
+            showTemporaryMessage("Please select a file (PDF, image, DOCX...)", "#d9534f");
+            return;
+        }
+
+        // size limit 15MB to avoid localStorage quota issues (but we rely on localStorage, large files ~ 5-6MB works but >10MB risky)
+        if (file.size > 15 * 1024 * 1024) {
+            showTemporaryMessage("File too large (max 15MB). Please compress or use smaller file.", "#d9534f");
+            return;
+        }
+
+        try {
+            const uploadBtn = document.getElementById('uploadBtn');
+            uploadBtn.disabled = true;
+            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Uploading...';
+            await uploadPaper(title, subject, type, file);
+            // reset form
+            titleInput.value = '';
+            subjectInput.value = '';
+            fileInput.value = '';
+            typeSelect.value = 'pastpaper';
+            showTemporaryMessage("Upload successful! Paper added to library.", "#2c8cbb");
+            renderPapersAndStats();
+        } catch (err) {
+            showTemporaryMessage("Upload error: " + err.message, "#d9534f");
+        } finally {
+            const uploadBtn = document.getElementById('uploadBtn');
+            uploadBtn.disabled = false;
+            uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Publish to library';
+        }
+    }
+
+    // initial load & event binding
+    function init() {
+        loadPapersFromStorage();
+        bindFilterEvents();
+        document.getElementById('uploadBtn').addEventListener('click', handleUpload);
+        // optional: allow enter key in inputs? not needed but fine
+    }
+
+    init();
+</script>
+</body>
+</html>
